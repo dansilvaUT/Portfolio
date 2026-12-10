@@ -5,14 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import type { FormData } from "@/types";
+import { sendEmail } from "@/services";
 
 const Page = (): JSX.Element => {
-  interface FormData {
-    name: string;
-    email: string;
-    message: string;
-  }
-
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -22,7 +18,7 @@ const Page = (): JSX.Element => {
   const handleFormChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ): void => {
-    setFormData((prev) => {
+    setFormData((prev: FormData) => {
       return {
         ...prev,
         [event.target.name]: event.target.value,
@@ -40,6 +36,7 @@ const Page = (): JSX.Element => {
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
+    sendEmail(formData);
   };
 
   return (
