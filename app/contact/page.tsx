@@ -19,14 +19,43 @@ const Page = (): JSX.Element => {
     message: "",
   });
 
+  const handleFormChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ): void => {
+    setFormData((prev) => {
+      return {
+        ...prev,
+        [event.target.name]: event.target.value,
+      };
+    });
+  };
+
+  const clearForm = (): void => {
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  };
+
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+  };
+
   return (
     <section className="size-full md:w-full flex flex-col text-white p-6">
       <h1 className="text-5xl font-bold text-center">Contact</h1>
-      <form>
+      <form onSubmit={handleSubmit}>
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="fieldgroup-name">Name</FieldLabel>
-            <Input id="fieldgroup-name" placeholder="What is your name?" />
+            <Input
+              id="fieldgroup-name"
+              placeholder="What is your name?"
+              name="name"
+              value={formData.name}
+              onChange={handleFormChange}
+            />
           </Field>
           <Field>
             <FieldLabel htmlFor="fieldgroup-email">Email</FieldLabel>
@@ -34,11 +63,19 @@ const Page = (): JSX.Element => {
               id="fieldgroup-email"
               type="email"
               placeholder="name@example.com"
+              value={formData.email}
+              name="email"
+              onChange={handleFormChange}
             />
           </Field>
-          <Textarea placeholder="Type your message here." />
+          <Textarea
+            placeholder="Type your message here."
+            name="message"
+            value={formData.message}
+            onChange={handleFormChange}
+          />
           <Field orientation="horizontal">
-            <Button type="reset" variant="secondary">
+            <Button type="reset" variant="secondary" onClick={clearForm}>
               Reset
             </Button>
             <Button type="submit">Submit</Button>
