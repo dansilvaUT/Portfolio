@@ -1,3 +1,3 @@
-import type { FormData } from "./contact";
+import type * as contactTypes from "./contact";
 
-export type { FormData };
+export type { contactTypes };

@@ -4,4 +4,9 @@ interface FormData {
   message: string;
 }
 
-export type { FormData };
+interface SendEmailResponse {
+  success: boolean;
+  status: number | null;
+}
+
+export type { FormData, SendEmailResponse };
