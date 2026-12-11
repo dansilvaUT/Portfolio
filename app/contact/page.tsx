@@ -47,11 +47,11 @@ const Page = (): JSX.Element => {
       setIsSubmitting(true);
       const response = await sendEmail(formData);
       if (response.success) {
+        clearForm();
         toast.add({
           type: "success",
           description: "Email sent successfully.",
         });
-        clearForm();
       } else {
         toast.add({
           type: "error",
