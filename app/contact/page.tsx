@@ -9,7 +9,6 @@ import type { contactTypes } from "@/types";
 import { sendEmail } from "@/services";
 import { toast } from "@/components/ui/toast";
 import { Spinner } from "@/components/ui/spinner";
-import { Badge } from "@/components/ui/badge";
 
 type FormData = contactTypes.FormData;
 const Page = (): JSX.Element => {
@@ -66,7 +65,13 @@ const Page = (): JSX.Element => {
   return (
     <section className="size-full md:w-full flex flex-col text-white p-6">
       <h1 className="text-5xl font-bold text-center">Contact</h1>
-      <form onSubmit={handleSubmit} className="w-full md:max-w-2xl mx-auto">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full md:max-w-2xl mx-auto relative"
+      >
+        {isSubmitting && (
+          <Spinner className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-10 z-10" />
+        )}
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="fieldgroup-name">Name</FieldLabel>
