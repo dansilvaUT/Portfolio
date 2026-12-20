@@ -12,6 +12,10 @@ const sendEmail = async (
       body: JSON.stringify(formData),
     });
 
+    if (!response.ok) {
+      return { success: false, status: response.status };
+    }
+
     return { success: true, status: response.status };
   } catch (error) {
     console.error("Failed to Send Email", error);

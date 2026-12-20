@@ -45,6 +45,7 @@ const Page = (): JSX.Element => {
     try {
       setIsSubmitting(true);
       const response = await sendEmail(formData);
+
       if (response.success) {
         clearForm();
         toast.add({
