@@ -1,29 +1,20 @@
+import type { Metadata } from "next";
 import type { JSX } from "react";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Dan Silva | Software Engineer",
+  },
+  description:
+    "Dan Silva is a software engineer specializing in front-end development and building intuitive, engaging web applications.",
+};
 
 const HomePage = (): JSX.Element => {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="relative isolate flex min-h-[calc(100dvh-80px)] flex-col items-center justify-center overflow-hidden px-6 py-12 text-center md:px-12"
+      className="flex min-h-[calc(100dvh-80px)] flex-col items-center justify-center px-6 py-12 text-center md:px-12"
     >
-      {/* Grid background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:50px_50px]"
-      />
-
-      {/* Blue glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 -z-10 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]"
-      />
-
-      {/* Purple glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]"
-      />
-
       <h1
         id="intro-heading"
         className="text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl"
@@ -31,7 +22,7 @@ const HomePage = (): JSX.Element => {
         Hi, I&apos;m a Software Engineer
       </h1>
 
-      <p className="mt-4 text-xl font-medium text-blue-600 md:text-2xl lg:text-3xl">
+      <p className="mt-4 text-xl font-medium text-blue-300 md:text-2xl lg:text-3xl">
         Front-End Developer
       </p>
 
