@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import type { JSX } from "react";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Dan Silva | Software Engineer",
+  },
+  description:
+    "Dan Silva is a software engineer specializing in front-end development and building intuitive, engaging web applications.",
+};
 
 const HomePage = (): JSX.Element => {
   return (
@@ -13,7 +22,7 @@ const HomePage = (): JSX.Element => {
         Hi, I&apos;m a Software Engineer
       </h1>
 
-      <p className="mt-4 text-xl font-medium text-blue-600 md:text-2xl lg:text-3xl">
+      <p className="mt-4 text-xl font-medium text-blue-300 md:text-2xl lg:text-3xl">
         Front-End Developer
       </p>
 
